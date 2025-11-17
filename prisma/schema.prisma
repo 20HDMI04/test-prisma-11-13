@@ -1,0 +1,27 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma-client"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User{
+  id        Int      @id @default(autoincrement())
+  username     String  @unique
+  birthdate    DateTime?
+  nickname     String
+}
+
+model Device{
+  id        Int      @id @default(autoincrement())
+  ipAddress     String  @unique
+  macAddress    String  @unique
+  memoryGB      Int
+  storageGB     Int
+  nickname      String?
+}
